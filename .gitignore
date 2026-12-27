@@ -1,0 +1,9 @@
+# Local build artifacts
+*.exe
+*.o
+*.obj
+*.out
+*.pdb
+.DS_Store
+
+/sll
