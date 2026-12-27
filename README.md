@@ -39,4 +39,12 @@ Deleting position 2 produces `10 -> 20 -> NULL`.
 
 ## Verification and future improvements
 
-Compiled with GCC and smoke-tested insertion, display, search and deletion using the example above. The current learning implementation can be improved with explicit handling of invalid or non-numeric input, allocation failures, and freeing all remaining nodes on exit.
+The implementation validates integer input and 1-based positions, checks allocation failures, rejects out-of-range insertions/deletions without changing the list, and frees the remaining nodes on exit (including end-of-input).
+
+Run the reproducible local tests (Python 3 and GCC):
+
+```bash
+python tests/test_cli.py -v
+```
+
+The suite compiles with C11 and warnings treated as errors, then verifies insertion, deletion, search, display, invalid positions, invalid input and EOF handling.
