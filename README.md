@@ -1,50 +1,40 @@
-# Singly Linked List Simulation in C
+# Singly Linked List Simulation
 
-A menu-driven implementation of a singly linked list for practicing data structures, pointer manipulation and dynamic allocation.
+An interactive C implementation of a singly linked list for exploring pointer operations, dynamic memory management and basic data structures.
 
-## Implemented operations
+## Features
 
-| Menu | Operation | Time complexity |
-| --- | --- | --- |
-| 1 | Insert at beginning | O(1) |
-| 2 | Insert at end | O(n) |
-| 3 | Insert at a 1-indexed position | O(n) |
-| 4 | Delete at beginning | O(1) |
-| 5 | Delete at end | O(n) |
-| 6 | Delete at a 1-indexed position | O(n) |
-| 7 | Search for an integer | O(n) |
-| 8 | Display list | O(n) |
-| 9 | Exit | — |
+| Operation | Complexity |
+| --- | --- |
+| Insert or delete at beginning | O(1) |
+| Insert or delete at end or a specified position | O(n) |
+| Search or display | O(n) |
 
-The list uses a `struct Node` with an integer value and a pointer to the next node. Insertions allocate memory; deletion operations free removed nodes.
+The application validates input and positions, checks allocation failures, and frees remaining nodes before exit.
 
-## Build and run
+## Tech Stack
+
+C11 · GCC · Dynamic memory allocation
+
+## Getting Started
 
 ```bash
 gcc -std=c11 -Wall -Wextra SLL_simulation.c -o sll
 ./sll
 ```
 
-On Windows, run `sll.exe`. Follow the interactive menu to insert, search, delete and display values.
+Use the interactive menu to insert, delete, search and display values. On Windows run `sll.exe`.
 
 ## Example
-
-Inserting 10 at the beginning, 20 at the end, and 15 at position 2 produces:
 
 ```text
 10 -> 15 -> 20 -> NULL
 ```
 
-Deleting position 2 produces `10 -> 20 -> NULL`.
-
-## Verification and future improvements
-
-The implementation validates integer input and 1-based positions, checks allocation failures, rejects out-of-range insertions/deletions without changing the list, and frees the remaining nodes on exit (including end-of-input).
-
-Run the reproducible local tests (Python 3 and GCC):
+## Testing
 
 ```bash
 python tests/test_cli.py -v
 ```
 
-The suite compiles with C11 and warnings treated as errors, then verifies insertion, deletion, search, display, invalid positions, invalid input and EOF handling.
+Regression tests passed for list operations, invalid positions, invalid input and end-of-input handling.
